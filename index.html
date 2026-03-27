@@ -1,0 +1,328 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+    span.s2 {font: 12.0px 'Apple Color Emoji'; font-kerning: none}
+    span.s3 {font: 12.0px Menlo; font-kerning: none}
+    td.td1 {width: 1146.6px; margin: 0.5px 0.5px 0.5px 0.5px; padding: 1.0px 1.0px 1.0px 1.0px}
+  </style>
+</head>
+<body>
+<table cellspacing="0" cellpadding="0">
+  <tbody>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+        <p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+        <p class="p1"><span class="s1">&lt;head&gt;</span></p>
+        <p class="p1"><span class="s1">&lt;meta charset="UTF-8"&gt;</span></p>
+        <p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+        <p class="p1"><span class="s1">&lt;title&gt;Painter's Value &amp; Color Tool&lt;/title&gt;</span></p>
+        <p class="p1"><span class="s1">&lt;style&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* ===== Painter’s Value &amp; Color Tool (namespaced) ===== */</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 {</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--pvct-bg: #D2BBA3;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--pvct-box: #f1e7db;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--pvct-panel: #e1d9ce;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--pvct-text: #1a1a1a;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--pvct-muted: #4a4a4a;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--pvct-border: #bba;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--pvct-dash: #aaa;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--pvct-canvas: #3b2f2f;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--pvct-primary: #2f4f7f;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--pvct-primary-hover: #2a476f;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--pvct-danger: #b64242;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>--pvct-danger-bg: #f9e7e7;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>body { font-family: sans-serif; background: #fff; padding: 2rem; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__wrap { padding-top: 2rem; padding-bottom: 2rem; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__title { margin: 0 0 1rem; font-size: 1.4rem; font-weight: 700; }</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__box {</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>background: var(--pvct-box);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>border: 1px solid var(--pvct-border);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>border-radius: 14px;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>padding: 14px 16px;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>margin-bottom: 14px;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__dropzone {</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>display: flex; flex-direction: column; align-items: center; justify-content: center;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>gap: 10px; min-height: 120px; border-style: dashed; border-color: var(--pvct-dash);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__drop-sub { color: #333; font-weight: 600; }</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__panel {</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>background: var(--pvct-panel);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>border: 1px solid var(--pvct-border);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>border-radius: 14px;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>padding: 14px 16px;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>margin-bottom: 14px;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__panel-title { margin: 0 0 10px; font-size: 1.1rem; font-weight: 700; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__controls { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__ctrl { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__label { font-size: 12px; color: var(--pvct-muted); }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__label-row { display: flex; gap: 8px; align-items: center; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__badge { font-size: 11px; background: #fff; border: 1px solid var(--pvct-border); padding: 2px 8px; border-radius: 999px; color: #000; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 input[type="range"] { width: 100%; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__preset-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__panes { display: grid; gap: 12px; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 14px; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__pane-title { text-align: center; margin: 8px 0 6px; font-size: 15px; font-weight: 700; color: #222; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 canvas { width: 100%; background: var(--pvct-canvas); border: 1px solid var(--pvct-border); border-radius: 12px; }</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__export { margin-top: 16px; text-align: center; }</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>/* Buttons */</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__btn { padding: 9px 14px; border: 1px solid var(--pvct-border); border-radius: 10px; background: #fff; cursor: pointer; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__btn:hover { background: #f7f4f0; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__btn--primary { background: var(--pvct-primary); border-color: var(--pvct-primary); color: #fff; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__btn--primary:hover { background: var(--pvct-primary-hover); }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__btn--sm { padding: 6px 10px; border-radius: 8px; font-size: 12px; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__btn--reset { border-color: var(--pvct-danger); color: var(--pvct-danger); background: transparent; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>#pvct-1 .pvct__btn--reset:hover { background: var(--pvct-danger-bg); }</span></p>
+        <p class="p1"><span class="s1">&lt;/style&gt;</span></p>
+        <p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+        <p class="p1"><span class="s1">&lt;body&gt;</span></p>
+        <p class="p1"><span class="s1">&lt;section id="pvct-1" class="pvct"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="pvct__wrap page-width"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h1 class="pvct__title"&gt;Painter's Value &amp; Color Tool&lt;/h1&gt;</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- How to use --&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="pvct__box pvct__howto"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;strong&gt;How to use&lt;/strong&gt; — 1) Click &lt;em&gt;Upload Image&lt;/em&gt; or drop a photo.</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>2) Adjust &lt;em&gt;Blur&lt;/em&gt; to see big shapes. 3) Move the &lt;em&gt;Tonal Levels&lt;/em&gt; bar (10–20).</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>4) Use &lt;em&gt;Contrast&lt;/em&gt; or the presets (Low/Normal/High). 5) Export PNG below.</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Dropzone + Upload --&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="pvct-drop-1" class="pvct__box pvct__dropzone"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;input id="pvct-file-1" type="file" accept="image/*" hidden&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label for="pvct-file-1" class="pvct__btn pvct__btn--primary"&gt;</span><span class="s2">📁</span><span class="s1"> Upload Image&lt;/label&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="pvct__drop-sub"&gt;or drop an image here&lt;/div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Adjustments --&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="pvct__panel"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h2 class="pvct__panel-title"&gt;</span><span class="s2">⚙️</span><span class="s1"> Adjustments&lt;/h2&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="pvct__controls"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="pvct__ctrl"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="pvct__label-row"&gt;&lt;div class="pvct__badge"&gt;Blur: &lt;span id="pvct-blur-val-1"&gt;3&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label class="pvct__label" for="pvct-blur-1"&gt;Blur radius&lt;/label&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;input id="pvct-blur-1" type="range" min="0" max="20" step="1" value="3"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="pvct__ctrl"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="pvct__label-row"&gt;&lt;div class="pvct__badge"&gt;Tonal Levels: &lt;span id="pvct-tl-val-1"&gt;15&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label class="pvct__label" for="pvct-tl-1"&gt;Tonal Levels&lt;/label&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;input id="pvct-tl-1" type="range" min="10" max="20" step="1" value="15"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="pvct__ctrl"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="pvct__label-row"&gt;&lt;div class="pvct__badge"&gt;Contrast: &lt;span id="pvct-ctr-val-1"&gt;1.00&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label class="pvct__label" for="pvct-ctr-1"&gt;Contrast &lt;/label&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;input id="pvct-ctr-1" type="range" min="0.6" max="1.5" step="0.05" value="1.0"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="pvct__preset-row"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button type="button" class="pvct__btn pvct__btn--sm" data-pvct-ctr="0.6"&gt;Low&lt;/button&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button type="button" class="pvct__btn pvct__btn--sm" data-pvct-ctr="1.0"&gt;Normal&lt;/button&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button type="button" class="pvct__btn pvct__btn--sm" data-pvct-ctr="1.5"&gt;High&lt;/button&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="pvct__reset-wrap"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;button type="button" id="pvct-reset-1" class="pvct__btn pvct__btn--reset"&gt;</span><span class="s3">↺</span><span class="s1"> Reset&lt;/button&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- Output Panels --&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="pvct__panes"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h3 class="pvct__pane-title"&gt;Blurred Colors (Big Shapes)&lt;/h3&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;canvas id="pvct-c-blur-1"&gt;&lt;/canvas&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h3 class="pvct__pane-title"&gt;Color Posterization — Hue Preserved&lt;/h3&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;canvas id="pvct-c-color-1"&gt;&lt;/canvas&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;h3 class="pvct__pane-title"&gt;Quantized Value Map&lt;/h3&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;canvas id="pvct-c-value-1"&gt;&lt;/canvas&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="pvct__export"&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button type="button" id="pvct-export-1" class="pvct__btn"&gt;</span><span class="s2">⬇️</span><span class="s1"> Export PNG&lt;/button&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+        <p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1">&lt;script&gt;</span></p>
+        <p class="p1"><span class="s1">(function(){</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const sid = "1";</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const root = document.getElementById("pvct-" + sid);</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const fileInput = document.getElementById("pvct-file-" + sid);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const drop = document.getElementById("pvct-drop-" + sid);</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const blur = document.getElementById("pvct-blur-" + sid);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const blurVal = document.getElementById("pvct-blur-val-" + sid);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const tl = document.getElementById("pvct-tl-" + sid);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const tlVal = document.getElementById("pvct-tl-val-" + sid);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const ctr = document.getElementById("pvct-ctr-" + sid);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const ctrVal = document.getElementById("pvct-ctr-val-" + sid);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const resetBtn = document.getElementById("pvct-reset-" + sid);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const exportBtn = document.getElementById("pvct-export-" + sid);</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const cBlur = document.getElementById("pvct-c-blur-" + sid);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const cValue = document.getElementById("pvct-c-value-" + sid);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const cColor = document.getElementById("pvct-c-color-" + sid);</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const ctxBlur = cBlur.getContext("2d");</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const ctxValue = cValue.getContext("2d");</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const ctxColor = cColor.getContext("2d");</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const off = document.createElement("canvas");</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const offCtx = off.getContext("2d");</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>let workingW = 0, workingH = 0;</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>function fitToViewport(w,h,maxW=1100,maxH=760){</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const r = Math.min(maxW/w, maxH/h, 1);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return { w: Math.round(w*r), h: Math.round(h*r) };</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>function setDefaults(){</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>blur.value="3"; blurVal.textContent="3";</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>tl.value="15"; tlVal.textContent="15";</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>ctr.value="1.0"; ctrVal.textContent="1.00";</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>function loadFile(file){</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const url = URL.createObjectURL(file);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const img = new Image();</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>img.onload = ()=&gt;{</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const fit = fitToViewport(img.width,img.height);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>workingW = fit.w; workingH = fit.h;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>off.width = workingW; off.height = workingH;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>[cBlur,cValue,cColor].forEach(c=&gt;{ c.width=workingW; c.height=workingH; });</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>offCtx.drawImage(img,0,0,workingW,workingH);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setDefaults();</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>renderAll();</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>URL.revokeObjectURL(url);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>img.src = url;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>["dragenter","dragover"].forEach(ev =&gt; drop.addEventListener(ev,e=&gt;{ e.preventDefault(); drop.style.borderColor="#333"; }));</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>["dragleave","drop"].forEach(ev =&gt; drop.addEventListener(ev,e=&gt;{ e.preventDefault(); drop.style.borderColor="var(--pvct-dash)"; }));</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>drop.addEventListener("drop", e=&gt;{ if(e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>fileInput.addEventListener("change", e=&gt;{ if(e.target.files[0]) loadFile(e.target.files[0]); });</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>[blur,tl,ctr].forEach(el=&gt;el.addEventListener("input", ()=&gt;{</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>blurVal.textContent = blur.value;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>tlVal.textContent = tl.value;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>ctrVal.textContent = Number(ctr.value).toFixed(2);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>renderAll();</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}));</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>root.querySelectorAll("[data-pvct-ctr]").forEach(btn=&gt;{</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>btn.addEventListener("click", ()=&gt;{</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ctr.value = btn.getAttribute("data-pvct-ctr");</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ctrVal.textContent = Number(ctr.value).toFixed(2);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>renderAll();</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>resetBtn.addEventListener("click", ()=&gt;{ setDefaults(); renderAll(); });</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>function renderAll(){</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(!workingW) return;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const r = Number(blur.value);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>ctxBlur.filter = r ? `blur(${r}px)` : "none";</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>ctxBlur.drawImage(off,0,0,workingW,workingH);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>ctxBlur.filter="none";</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const srcCanvas=document.createElement("canvas");</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>srcCanvas.width=workingW; srcCanvas.height=workingH;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const sctx = srcCanvas.getContext("2d");</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>sctx.drawImage(cBlur,0,0);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const img = sctx.getImageData(0,0,workingW,workingH);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const d = img.data;</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const levels = Number(tl.value);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const step = 255/(levels-1);</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const cv = new ImageData(workingW,workingH);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const stretch = Number(ctr.value);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>for(let i=0;i&lt;d.length;i+=4){</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const R=d[i],G=d[i+1],B=d[i+2];</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const L = 0.2126*R + 0.7152*G + 0.0722*B;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const Ls = ((L/255-0.5)*stretch+0.5)*255;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const band = Math.max(0,Math.min(255,Math.round(Ls/step)*step));</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>cv.data[i]=cv.data[i+1]=cv.data[i+2]=band; cv.data[i+3]=255;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>ctxValue.putImageData(cv,0,0);</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const cc = new ImageData(workingW,workingH);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>for(let i=0;i&lt;d.length;i+=4){</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const R=d[i],G=d[i+1],B=d[i+2];</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>let h,s,l;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>[h,s,l]=rgb2hsl(R,G,B);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const Lq = Math.max(0,Math.min(1,Math.round((l*255)/step)*step/255));</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const [r2,g2,b2]=hsl2rgb(h,s,Lq);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>cc.data[i]=r2; cc.data[i+1]=g2; cc.data[i+2]=b2; cc.data[i+3]=255;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>ctxColor.putImageData(cc,0,0);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>function rgb2hsl(r,g,b){ r/=255; g/=255; b/=255;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const max=Math.max(r,g,b), min=Math.min(r,g,b);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let h,s,l=(max+min)/2;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(max===min){ h=s=0; } else{</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const d=max-min; s=l&gt;0.5? d/(2-max-min): d/(max+min);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>switch(max){ case r: h=(g-b)/d+(g&lt;b?6:0); break; case g: h=(b-r)/d+2; break; case b: h=(r-g)/d+4; break; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>h/=6;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>} return [h,s,l];</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>function hsl2rgb(h,s,l){ let r,g,b;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(s===0){ r=g=b=l; } else{</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const hue2rgb=(p,q,t)=&gt;{ if(t&lt;0)t+=1;if(t&gt;1)t-=1;if(t&lt;1/6)return p+(q-p)*6*t;if(t&lt;1/2)return q;if(t&lt;2/3)return p+(q-p)*(2/3-t)*6;return p; };</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const q=l&lt;0.5? l*(1+s): l+s-l*s; const p=2*l-q;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>r=hue2rgb(p,q,h+1/3); g=hue2rgb(p,q,h); b=hue2rgb(p,q,h-1/3);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>} return [Math.round(r*255),Math.round(g*255),Math.round(b*255)];</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>exportBtn.addEventListener("click", ()=&gt;{</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if(!workingW){ alert("Upload an image first"); return; }</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const pad=10;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const out=document.createElement("canvas");</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>out.width=workingW*3+pad*2; out.height=workingH;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const octx=out.getContext("2d");</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const bg=getComputedStyle(root).getPropertyValue("--pvct-canvas").trim()||"#3b2f2f";</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>octx.fillStyle=bg; octx.fillRect(0,0,out.width,out.height);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>octx.drawImage(cBlur,0,0);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>octx.drawImage(cColor,workingW+pad,0);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>octx.drawImage(cValue,(workingW+pad)*2,0);</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const a=document.createElement("a");</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>a.href=out.toDataURL("image/png");</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>a.download=`painters-value-color-tool-TL${tl.value}-blur${blur.value}.png`;</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>a.click();</span></p>
+        <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>});</span></p>
+        <p class="p2"><span class="s1"></span><br></p>
+        <p class="p1"><span class="s1">})();</span></p>
+        <p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+        <p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+        <p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>
