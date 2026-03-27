@@ -1,0 +1,74 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1759102184e3d1fb70": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "rich_text_iUAYqq": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_xtNp43": {
+          "type": "heading",
+          "settings": {
+            "heading": "Painter’s Value & Color Tool",
+            "heading_size": "h1"
+          }
+        },
+        "text_jjkWdY": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Designed to help painters see values and colors more clearly.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_xtNp43",
+        "text_jjkWdY"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "background-1",
+        "full_width": true,
+        "padding_top": 84,
+        "padding_bottom": 36
+      }
+    },
+    "main": {
+      "type": "painters-value-color-tool",
+      "settings": {
+        "heading": "",
+        "upload_label": "Upload Image",
+        "adjustments_title": "Adjustments"
+      }
+    },
+    "rich_text_Fp8kXP": {
+      "type": "rich-text",
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 88,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "1759102184e3d1fb70",
+    "rich_text_iUAYqq",
+    "main",
+    "rich_text_Fp8kXP"
+  ]
+}
